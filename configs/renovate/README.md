@@ -15,12 +15,12 @@ Configuration files for [Renovate](https://www.mend.io/renovate/) to automate de
 
 It extends Renovate's [`config:best-practices`](https://docs.renovatebot.com/presets-config/#configbest-practices), opens update PRs on Fridays, and groups minor and patch updates. Lock file refreshes keep the best-practices schedule, early on Mondays.
 
-## Automerge shared CI
+## Automerge CI
 
-`automerge-shared-ci.json` is the base preset, plus automerge for updates to the shared workflows in [AndrewWeinmann/workflows](https://github.com/AndrewWeinmann/workflows). To use it, extend this instead of `base`:
+`automerge-ci.json` is the base preset, plus automerge for updates to the shared workflows in [AndrewWeinmann/workflows](https://github.com/AndrewWeinmann/workflows). To use it, extend this instead of `base`:
 
 ```json
-"extends": ["github>AndrewWeinmann/tool-chest//configs/renovate/automerge-shared-ci"]
+"extends": ["github>AndrewWeinmann/tool-chest//configs/renovate/automerge-ci"]
 ```
 
 Only use it if the workflow that calls the shared CI is the only thing that reports checks on the project, or if its jobs are required status checks on `main`. GitHub's free plan only offers required checks on public repositories. A workflow that fails to start reports no check, so a passing check from anything else, such as Cloudflare or a second GitHub Actions workflow, would be enough for Renovate to merge a broken update.
