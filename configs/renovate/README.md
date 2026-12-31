@@ -29,4 +29,4 @@ Required checks are the safer option, and should include the pipeline's last job
 
 ## Changes
 
-Projects read these files from `main` each time Renovate runs, so a change here applies to all of them at once, with no PR.
+Projects read these files from `main` each time Renovate runs, so a change here applies to all of them at once, with no PR. CI validates them first; run `npm run check:renovate` to do the same locally. The validator doesn't check that the presets named in `extends` exist.
