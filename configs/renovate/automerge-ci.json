@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The base preset, plus automerge for shared CI changes",
+  "extends": ["github>AndrewWeinmann/tool-chest//configs/renovate/base"],
+  "packageRules": [
+    {
+      "description": "Merge shared CI changes once the project's own CI passes. platformAutomerge is off because GitHub can merge before CI finishes in repos without required status checks.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["AndrewWeinmann/workflows"],
+      "automerge": true,
+      "platformAutomerge": false
+    }
+  ]
+}
