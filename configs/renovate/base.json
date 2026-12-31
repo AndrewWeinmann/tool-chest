@@ -1,28 +1,28 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "helpers:disableTypesNodeMajor",
-    ":automergeDisabled",
-    ":combinePatchMinorReleases",
-    ":ignoreUnstable",
-    ":maintainLockFilesMonthly",
-    ":prConcurrentLimitNone",
-    ":prHourlyLimitNone",
-    ":prImmediately",
-    ":rebaseStalePrs",
-    ":separateMajorReleases",
-    ":updateNotScheduled"
-  ],
+  "description": "Shared Renovate config for Andrew Weinmann's projects",
+  "extends": ["config:best-practices"],
+  "timezone": "America/Chicago",
+  "schedule": ["* * * * 5"],
+  "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "groupName": "Testing Library",
-      "matchPackagePrefixes": ["@testing-library/"]
+      "groupName": "JavaScript minor and patch",
+      "matchManagers": ["bun", "npm"],
+      "matchUpdateTypes": ["minor", "patch"]
     },
     {
-      "groupName": "Emotion",
-      "matchPackagePrefixes": ["@emotion/"]
+      "groupName": "github-actions minor and patch",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Take shared CI changes at any time, even when other update PRs have reached Renovate's limits.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["AndrewWeinmann/workflows"],
+      "schedule": ["at any time"],
+      "prConcurrentLimit": 0,
+      "prHourlyLimit": 0
     }
-  ],
-  "timezone": "America/Chicago"
+  ]
 }

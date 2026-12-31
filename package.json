@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "check:renovate": "npx --yes --package renovate@latest -- renovate-config-validator --strict --no-global configs/renovate/*.json",
     "format": "prettier --write . && markdownlint-cli2 --fix '**/*.md' '!node_modules/**'"
   },
   "devDependencies": {
