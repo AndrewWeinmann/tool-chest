@@ -1,0 +1,4 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>AndrewWeinmann/tool-chest//configs/renovate/base"]
+}
