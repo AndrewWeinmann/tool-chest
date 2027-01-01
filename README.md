@@ -5,14 +5,9 @@
 Personal development tools, configs, templates, and automation I use across machines and projects:
 
 - Dev container starters
-- AI coding prompts and assistant skills
 - Small, focused scripts
 
 ## Structure
-
-### `ai`
-
-Reusable prompts, instructions, and skills for coding assistants.
 
 ### `configs`
 
@@ -41,7 +36,6 @@ Includes things that:
 Examples:
 
 - Dev container baselines
-- Refined AI prompts I trust
 - Bootstrap or cleanup scripts
 - Glue code that saves minutes repeatedly
 
@@ -52,6 +46,7 @@ Examples:
 - Half-finished experiments
 - Large tools that deserve their own repository
 - Anything that requires heavy documentation to explain
+- AI agent instructions and skills
 
 If something might belong here someday - put it in the project repo first. Promote it later.
 
@@ -61,5 +56,4 @@ Consistency matters.
 
 - Scripts: **verb-noun** (`cleanup-branches.sh`)
 - Dev containers: **stack-based** (`node`, `python`, `go`)
-- AI prompts: **task-oriented** (`code-review.md`, not `review1.md`)
 - Avoid junk folders (`misc`, `old`, `temp`)
